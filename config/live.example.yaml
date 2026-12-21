@@ -1,0 +1,92 @@
+# Example live settings. Copy to user/config/live.yaml before enabling.
+# Leave enabled false until the account number and limits are yours.
+#
+# strategy=hold: no minute trigger, no options. Each ENTER sets its own stop and target.
+# symbol stays empty. The scheduled agent decides when to buy a watchlist stock
+# and how many minutes to hold it. New buys of the ETFs listed below are rejected.
+# Those ETF lots are sold only to fund an agent entry that otherwise has no cash.
+#
+# Every value in this file is enforced by src/trading/live_risk.py, which the
+# research/learning agents may not edit.
+
+enabled: false
+account_number: "000000000"
+strategy: hold
+# Empty. The scheduled agent chooses the stock; this field does not.
+symbol: ""
+# New equity entries only. Selling a lot already held is still allowed.
+etf_symbols:
+  - SPY
+  - QQQ
+  - IWM
+  - DIA
+  - XLK
+  - XLF
+  - SMH
+allow_any_symbol: false
+timezone: America/Los_Angeles
+
+# Equity core. Fractional dollar-notional orders, so one whole SPY share is not needed.
+# Fractional requires type=market and regular_hours, and cannot carry a resting stop.
+equity_enabled: true
+# Null means no per-trade cap. A buy uses all cash above min_cash_reserve_usd,
+# so the account is in one stock at a time.
+max_equity_notional_usd: null
+# A buy smaller than this is not placed. With less than this much cash free
+# (after the reserve), the account waits instead of opening a small position.
+min_equity_notional_usd: 40.0
+# Agent ENTER stores the stop_price and take_profit_price from that decision.
+# These percents apply only when a lot is opened or adopted without those prices.
+equity_stop_loss_pct: 1.0
+equity_take_profit_pct: 1.5
+min_equity_price: 5.0
+max_equity_price: 2500.0
+max_equity_spread_pct: 1.0
+
+# Option shots. Long calls and puts only. The public example leaves options off.
+options_enabled: false
+max_option_premium_usd: 40.0
+max_option_entries_per_day: 2
+option_stop_loss_pct: 35.0
+option_take_profit_pct: 60.0
+# Only trade contracts liquid enough to exit. Screened before any order.
+option_min_volume: 500
+option_max_spread_pct: 15.0
+option_min_delta: 0.08
+option_max_delta: 0.40
+
+# Shared activity caps. Concurrent open positions are allowed (cash/budget still bind).
+max_open_positions: 2
+# General daily ENTER pool (equity always; options only after option-dedicated slots).
+# Cash and the hold clock decide how many buys fit in a session.
+max_entries_per_day: 10
+# Option-dedicated ENTER slots consumed FIRST when opening options, before general pool.
+extra_option_entries_per_day: 0
+min_cash_reserve_usd: 5.0
+# false: sale proceeds are usable immediately.
+# true: unsettled proceeds are excluded. Use true for a plain cash account,
+# where buying with unsettled proceeds risks a good-faith violation.
+require_settled_cash: false
+# Underlying bar age at trigger/decision time. Option MCP hunt is timed separately.
+max_quote_age_seconds: 180
+# Abort option candidate search if Codex+MCP exceeds this wall time; fall back to equity.
+max_option_selection_seconds: 120
+
+# Pacific-time session windows.
+entry_start_time: "06:35"
+entry_end_time: "11:30"
+# Robinhood force-closes 0DTE at 12:45 PT; flatten options then (not earlier).
+option_flat_time: "12:45"
+# Equities may be held past the cash session (stop/target/AI still apply). No EOD flatten.
+equity_flat_time: null
+# When the first expected_hold_minutes ends, the agent is asked once whether to
+# keep holding. A renewal sets a new hold time (expected_hold_minutes_extend),
+# a new stop_price, and a new take_profit_price. The whole hold stays within
+# 48 hours of the buy. The price at that first expiry is stored on the position.
+# false sells at the first expiry.
+hold_extend_enabled: true
+
+# Every order is verified by reading it back from the broker before the runtime
+# treats it as filled.
+order_verify_attempts: 5
+order_verify_delay_seconds: 10

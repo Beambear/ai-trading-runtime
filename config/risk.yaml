@@ -1,0 +1,28 @@
+# Hard limits — not editable by research AI
+
+# Concurrent open positions are not blocked by this paper limit.
+max_open_positions: 6
+max_trades_per_day: 6
+max_daily_loss_usd: 100
+max_trade_notional_usd: 1000
+# One-minute bars commonly arrive ~30-90s after the bar open; 90s keeps paper entries viable.
+max_quote_age_seconds: 90
+min_entry_confidence: 0.65
+# Open equity universe: any ticker may pass the symbol gate. Continuously watched
+# names still come from config/universe.yaml (needed for minute bars / VWAP).
+allow_any_symbol: true
+allowed_symbols: []
+
+kill_switch_file: var/KILL_SWITCH
+
+blackout_minutes_before_major_event: 20
+
+# Equity paper defaults. These exits are deterministic and never wait for AI.
+paper_stop_loss_pct: 1.0
+paper_take_profit_pct: 1.5
+# Stored on the paper row. Exits use the decision hold clock, stop, and target.
+paper_max_holding_minutes: 2880
+# Pacific: no new paper entries after this. Equities are not force-flattened at EOD.
+paper_entry_end_time: "12:30"
+paper_flat_time: null
+paper_timezone: America/Los_Angeles

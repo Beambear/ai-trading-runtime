@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "extend",
+    "expected_hold_minutes_extend",
+    "stop_price",
+    "take_profit_price",
+    "reason"
+  ],
+  "properties": {
+    "extend": {
+      "type": "boolean",
+      "description": "true keeps the position for a further period; false sells it now."
+    },
+    "expected_hold_minutes_extend": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 2880,
+      "description": "Further minutes to hold, counted from now. Null when extend is false."
+    },
+    "stop_price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "New absolute stop for the renewed hold. Must be below the current bid. Null when extend is false."
+    },
+    "take_profit_price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "New absolute target for the renewed hold. Must be above the current ask. Null when extend is false."
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

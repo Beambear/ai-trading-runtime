@@ -1,0 +1,27 @@
+# Actively monitored equity universe for the Alpaca IEX bar/quote feed.
+#
+# Only names listed here are watched continuously. Stops, targets, and scheduled
+# decisions use these minute bars.
+#
+# Alpaca Basic / IEX websocket rejects oversized subscriptions
+# ("symbol limit exceeded"). Keep this list small and liquid; add carefully
+# and restart market-data after edits.
+
+symbols:
+  # Broad market / liquid ETFs
+  - SPY
+  - QQQ
+  - IWM
+  - DIA
+  - XLK
+  - XLF
+  - SMH
+  # Mega-cap singles (fractional-friendly, tight spreads)
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMZN
+  - GOOGL
+  - META
+  - TSLA
+  - AMD

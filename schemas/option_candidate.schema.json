@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "option_id",
+    "symbol",
+    "option_type",
+    "expiration_date",
+    "strike",
+    "premium",
+    "bid",
+    "ask",
+    "delta",
+    "volume",
+    "spread_pct",
+    "description",
+    "error",
+    "failure_items"
+  ],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "option_id": { "type": ["string", "null"] },
+    "symbol": { "type": ["string", "null"] },
+    "option_type": { "type": ["string", "null"], "enum": ["call", "put", null] },
+    "expiration_date": { "type": ["string", "null"] },
+    "strike": { "type": ["number", "null"] },
+    "premium": { "type": ["number", "null"] },
+    "bid": { "type": ["number", "null"] },
+    "ask": { "type": ["number", "null"] },
+    "delta": { "type": ["number", "null"] },
+    "volume": { "type": ["integer", "null"] },
+    "spread_pct": { "type": ["number", "null"] },
+    "description": { "type": ["string", "null"] },
+    "error": {
+      "type": ["string", "null"],
+      "description": "Short summary; use NO_CANDIDATE when screens reject all contracts"
+    },
+    "failure_items": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "Empty when ok=true. When ok=false, list EVERY screen/step that failed (may be multiple).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "PREMIUM_ABOVE_CAP",
+              "DELTA_OUTSIDE_BAND",
+              "OPTION_TOO_ILLIQUID",
+              "OPTION_SPREAD_TOO_WIDE",
+              "NO_0DTE_OR_WEEKLY",
+              "NOT_TRADEABLE",
+              "CHAIN_UNAVAILABLE",
+              "NO_INSTRUMENTS",
+              "QUOTE_UNAVAILABLE",
+              "STALE_QUOTE",
+              "BUYING_POWER_INSUFFICIENT",
+              "PERMISSION_DENIED",
+              "MCP_ERROR",
+              "OTHER"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "Concrete numbers when possible, e.g. ask=1.25 cash=125 budget=40"
+          }
+        }
+      }
+    }
+  }
+}

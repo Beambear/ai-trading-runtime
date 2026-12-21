@@ -1,0 +1,26 @@
+# Time-driven scheduled decisions. The AI cannot modify these hard scheduler limits.
+strategy_id: spy_scheduled_codex
+# Fallback when no day session watchlist exists. Prefer day session symbols.
+# Runtime enqueues only focus=equity|both names.
+symbol: SPY
+timezone: America/Los_Angeles
+
+# Fixed Codex invocations start after pre-market (06:15) + feed restart.
+# First decision is 06:35, aligned with the live entry window. Later slots stay
+# on the half hour: 07:00, 07:30, ... 12:30 Pacific. Each slot runs every
+# day-watchlist symbol.
+start_time: "06:35"
+end_time: "12:30"
+fixed_interval_minutes: 30
+settle_seconds: 5
+weekdays: [0, 1, 2, 3, 4]  # Monday=0
+
+# Context and restart behavior.
+recent_bars: 500
+catch_up_grace_seconds: 120
+
+# AI may request one follow-up 1-29 minutes later. Follow-ups can chain, but
+# unchanged-snapshot and overlapping-chain gates prevent runaway token use.
+max_extra_chain_depth: 3
+# ~13 slots × 6 symbols ≈ 78 fixed, plus extras.
+max_invocations_per_day: 200

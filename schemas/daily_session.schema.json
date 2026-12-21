@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trading_day",
+    "timezone",
+    "generated_at",
+    "status",
+    "watchlist",
+    "key_times",
+    "news_summary",
+    "script_strategy",
+    "rationale"
+  ],
+  "properties": {
+    "trading_day": { "type": "string", "description": "Pacific trading day YYYY-MM-DD" },
+    "timezone": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "fallback", "failed"]
+    },
+    "watchlist": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 11,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "focus", "note"],
+        "properties": {
+          "symbol": { "type": "string", "minLength": 1, "maxLength": 10 },
+          "focus": {
+            "type": "string",
+            "enum": ["equity", "option", "both"],
+            "description": "equity=正股, option=期权, both=两者"
+          },
+          "note": { "type": "string", "maxLength": 300 },
+          "held": {
+            "type": "boolean",
+            "description": "Live position carried into the day; outside the 6-pick limit"
+          }
+        }
+      },
+      "description": "At most 6 picks plus at most 5 held positions; ready/fallback require ≥2"
+    },
+    "key_times": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "label"],
+        "properties": {
+          "at": { "type": "string", "maxLength": 40 },
+          "label": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "news_summary": { "type": "string", "maxLength": 4000 },
+    "script_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "name", "notes"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "name": { "type": ["string", "null"], "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "rationale": { "type": "string", "maxLength": 2000 }
+  }
+}

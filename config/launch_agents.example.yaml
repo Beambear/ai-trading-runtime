@@ -1,0 +1,9 @@
+# LaunchAgent labels used when the learning or pre-market process restarts a service.
+# Copy to user/config/launch_agents.yaml if this machine uses different labels.
+paper: com.aitrading.paper
+scheduled_codex: com.aitrading.scheduled-codex
+live: com.aitrading.live
+market_data: com.aitrading.market-data
+pre_market: com.aitrading.pre-market
+daily_learning: com.aitrading.daily-learning
+caffeinate: com.aitrading.caffeinate

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "account_number",
+    "agentic_allowed",
+    "option_level",
+    "cash",
+    "buying_power",
+    "unsettled_funds",
+    "equity_positions",
+    "option_positions",
+    "open_equity_order_count",
+    "open_option_order_count",
+    "error"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "account_number": {
+      "type": ["string", "null"]
+    },
+    "agentic_allowed": {
+      "type": "boolean"
+    },
+    "option_level": {
+      "type": ["string", "null"]
+    },
+    "cash": {
+      "type": "number"
+    },
+    "buying_power": {
+      "type": "number"
+    },
+    "unsettled_funds": {
+      "type": "number"
+    },
+    "equity_positions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "quantity", "average_buy_price"],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "average_buy_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "option_positions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "option_id",
+          "chain_symbol",
+          "type",
+          "strike_price",
+          "expiration_date",
+          "quantity",
+          "average_open_price"
+        ],
+        "properties": {
+          "option_id": {
+            "type": "string"
+          },
+          "chain_symbol": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "strike_price": {
+            "type": "number"
+          },
+          "expiration_date": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "average_open_price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "open_equity_order_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_option_order_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "error": {
+      "type": ["string", "null"]
+    }
+  }
+}

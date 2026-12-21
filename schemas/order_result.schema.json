@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "order_id",
+    "state",
+    "filled_quantity",
+    "average_price",
+    "error"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean",
+      "description": "True only when the order was accepted by the broker and read back."
+    },
+    "order_id": {
+      "type": ["string", "null"]
+    },
+    "state": {
+      "type": ["string", "null"],
+      "description": "Broker order state as reported on read-back."
+    },
+    "filled_quantity": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Shares for equity, contracts for options. 0 when nothing filled yet."
+    },
+    "average_price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Average fill price per share or per contract. 0 when nothing filled."
+    },
+    "error": {
+      "type": ["string", "null"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok", "account_count", "agentic_account_count", "error"],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "account_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "agentic_account_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "error": {
+      "type": ["string", "null"]
+    }
+  }
+}

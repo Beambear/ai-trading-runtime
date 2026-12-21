@@ -1,0 +1,12 @@
+# Pre-market brief agent. Runs ~15 minutes before the regular open (06:15 PT).
+timezone: America/Los_Angeles
+journal_dir: user/journal/pre-market
+obsidian_journal_dir: null
+
+codex_timeout_seconds: 600
+max_watchlist: 6
+min_watchlist: 2
+
+# After writing the day session, restart market-data so Alpaca subscribes to the watchlist.
+restart_market_data: true
+market_data_launch_agent: com.aitrading.market-data

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trading_day",
+    "summary",
+    "operations",
+    "what_worked",
+    "gaps",
+    "lessons",
+    "proposed_changes",
+    "next_session_focus",
+    "code_change_intent",
+    "research_updates"
+  ],
+  "properties": {
+    "trading_day": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "operations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 30
+    },
+    "what_worked": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 20
+    },
+    "gaps": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 20
+    },
+    "lessons": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 20
+    },
+    "proposed_changes": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "rationale", "risk", "files", "research_goal_id"],
+        "properties": {
+          "title": {"type": "string", "maxLength": 300},
+          "rationale": {"type": "string", "maxLength": 1200},
+          "risk": {
+            "type": "string",
+            "enum": ["LOW", "MEDIUM", "HIGH"]
+          },
+          "files": {
+            "type": "array",
+            "items": {"type": "string"},
+            "maxItems": 30
+          },
+          "research_goal_id": {
+            "type": ["string", "null"],
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "next_session_focus": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 20
+    },
+    "code_change_intent": {
+      "type": "boolean"
+    },
+    "research_updates": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "goal_id",
+          "title",
+          "hypothesis",
+          "priority",
+          "methods",
+          "phase",
+          "notes",
+          "finding",
+          "next",
+          "files",
+          "application_summary"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "create",
+              "note",
+              "set_phase",
+              "add_finding",
+              "ready_to_apply",
+              "mark_applied",
+              "abandon"
+            ]
+          },
+          "goal_id": {"type": ["string", "null"], "maxLength": 80},
+          "title": {"type": ["string", "null"], "maxLength": 300},
+          "hypothesis": {"type": ["string", "null"], "maxLength": 1200},
+          "priority": {"type": ["integer", "null"], "minimum": 1, "maximum": 3},
+          "methods": {
+            "type": ["array", "null"],
+            "items": {"type": "string"},
+            "maxItems": 12
+          },
+          "phase": {
+            "anyOf": [
+              {"type": "null"},
+              {"type": "string", "enum": ["define", "gather", "validate", "apply"]}
+            ]
+          },
+          "notes": {"type": ["string", "null"], "maxLength": 1200},
+          "finding": {"type": ["string", "null"], "maxLength": 800},
+          "next": {"type": ["string", "null"], "maxLength": 800},
+          "files": {
+            "type": ["array", "null"],
+            "items": {"type": "string"},
+            "maxItems": 30
+          },
+          "application_summary": {"type": ["string", "null"], "maxLength": 800}
+        }
+      }
+    }
+  }
+}

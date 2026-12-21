@@ -1,0 +1,48 @@
+# Daily post-market learning agent. It may edit only an isolated copy.
+timezone: America/Los_Angeles
+journal_dir: user/journal/daily-learning
+proposal_dir: user/learning/proposals
+changelog_file: user/learning/CHANGELOG.md
+update_log_file: user/learning/UPDATE_LOG.md
+obsidian_journal_dir: null
+
+codex_timeout_seconds: 900
+max_patch_bytes: 1000000
+
+# When true, patches that pass isolated ruff+pytest are copied into the running tree
+# and trading daemons are restarted so the next session loads the new code.
+production_changes_allowed: false
+restart_daemons_on_apply: false
+# Revert the applied files if the full test suite fails on the running tree.
+rollback_on_failure: true
+# Days of past proposals + outcomes shown back to the agent so it stops repeating itself.
+history_days: 14
+# Replay lab inputs. config/experiments.yaml is deliberately NOT protected: the agent may
+# add parameter-only hypotheses there; they never trade, they are only replayed.
+experiments_file: config/experiments.yaml
+bars_file: var/live_bars.jsonl
+experiment_dir: user/learning/experiments
+
+# Empty: a patch that passes isolated ruff+pytest is applied and the daemons restart.
+# Reasons are written to user/learning/UPDATE_LOG.md. No human review gate.
+protected_paths: []
+
+# Multi-day research program inside this trading system's daily learning agent
+# (LaunchAgent), not Cursor. Agent may keep 1–3 goals; each goal ≤ ~15 calendar days.
+research_board_file: user/learning/research/board.json
+research_max_active_goals: 3
+research_max_goal_calendar_days: 15
+
+workspace_paths:
+  - user/config
+  - config
+  - deploy
+  - docs
+  - memory
+  - schemas
+  - scripts
+  - src
+  - tests
+  - README.md
+  - pyproject.toml
+  - uv.lock

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trading_day",
+    "watchlist",
+    "key_times",
+    "news_summary",
+    "script_strategy",
+    "rationale"
+  ],
+  "properties": {
+    "trading_day": {
+      "type": "string",
+      "description": "Pacific trading day YYYY-MM-DD"
+    },
+    "watchlist": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "focus", "note"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "description": "Uppercase equity ticker"
+          },
+          "focus": {
+            "type": "string",
+            "enum": ["equity", "option", "both"],
+            "description": "equity=正股观察, option=期权观察, both=两者"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Short reason for this focus; use empty string if none"
+          }
+        }
+      },
+      "description": "2 to 6 names with instrument focus for today's session"
+    },
+    "key_times": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "label"],
+        "properties": {
+          "at": { "type": "string", "maxLength": 40 },
+          "label": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "news_summary": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "script_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "name", "notes"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "name": { "type": ["string", "null"], "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "confidence",
+    "strategy_id",
+    "symbol",
+    "side",
+    "quantity",
+    "max_limit_price",
+    "valid_for_seconds",
+    "reason_codes",
+    "thesis",
+    "next_extra_run",
+    "expected_hold_minutes",
+    "stop_price",
+    "take_profit_price"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["ENTER", "EXIT", "WAIT", "REJECT"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "strategy_id": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "side": {
+      "type": ["string", "null"],
+      "enum": ["BUY", "SELL", null]
+    },
+    "quantity": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "max_limit_price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "valid_for_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "thesis": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "expected_hold_minutes": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 2880,
+      "description": "How long to hold after ENTER, in minutes. Live sells when this elapses. The code floor is 60 minutes before 2026-12-21 Pacific and 30 minutes from that date; maximum is 48 hours (2880)."
+    },
+    "stop_price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "ENTER only. Absolute price where this long is sold. Must be below max_limit_price. Null on every other decision."
+    },
+    "take_profit_price": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "ENTER only. Absolute price where this long is sold for the planned gain. Must be above max_limit_price. Null on every other decision."
+    },
+    "next_extra_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "delay_minutes", "reason"],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "delay_minutes": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 29
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

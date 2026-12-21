@@ -1,0 +1,31 @@
+# Entry/exit rule experiments, replayed deterministically over var/live_bars.jsonl by
+#   trading-runtime backtest
+#
+# `baseline` is a mechanical comparison rule: 1% stop, no take-profit, and a
+# 90-minute clock. Live ENTER decisions carry their own stop_price and
+# take_profit_price, so this baseline is not a copy of each live exit.
+#
+# The learning agent may ADD variants here (parameters only). It cannot edit the engine
+# (src/trading/backtest.py) or the production trigger. A variant only becomes a candidate
+# for production when its verdict is EVIDENCE_STRONG; a human then decides whether to
+# promote it. Each extra variant raises the bar (Bonferroni correction), so prefer a few
+# hypotheses with a stated reason over a large parameter sweep.
+#
+# The public tree ships no variants. Add a hypothesis only when there is a reason to test it.
+
+baseline:
+  name: production_baseline
+  description: mechanical continuation proxy; 1% catastrophe stop; no take-profit; 90 minute hold
+  entry_mode: above
+  require_higher_low: false
+  min_volume_ratio: 1.0
+  cooldown_minutes: 5
+  max_triggers_per_day: 2
+  max_trades_per_day: 6
+  entry_start: "06:35"
+  entry_end: "11:30"
+  stop_pct: 1.0
+  take_profit_pct: null
+  max_hold_minutes: 90
+
+variants: []

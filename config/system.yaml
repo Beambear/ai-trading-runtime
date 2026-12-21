@@ -1,0 +1,27 @@
+# Trading runtime — system policy (AI cannot modify at runtime)
+
+# Live orders are gated by user/config/live.yaml, not by this file.
+environment: paper
+
+broker:
+  adapter: robinhood_mcp_via_codex
+  mcp_url: https://agent.robinhood.com/mcp/trading
+  # Account number lives in user/config/live.yaml.
+  agentic_account_number: null
+
+# Fallback only. When config/universe.yaml exists it overrides this list.
+symbols:
+  - SPY
+
+data:
+  poll_interval_seconds: 60
+  quote_stale_seconds: 30
+
+ai:
+  model: gpt-6.1-sol
+  reasoning_effort: medium
+  max_decision_latency_seconds: 60
+
+logging:
+  level: INFO
+  dir: var/logs
