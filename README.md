@@ -173,4 +173,4 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.aitrading.market-dat
 - [macOS 准备](docs/MACOS_PREP.md)
 - [当前架构笔记](docs/CURRENT_ARCHITECTURE.md)
 
-公开仓库还没有选定许可证。
+本仓库使用 GPL-3.0 许可证，全文见 [LICENSE](LICENSE)。
